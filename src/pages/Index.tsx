@@ -111,7 +111,7 @@ const Index = () => {
                 <span className="text-white font-bold text-xs">BMW</span>
               </div>
               <span className="text-sm text-muted-foreground">
-                Motorrad Acessórios © 2024
+                Motorrad Acessórios © 2026
               </span>
             </div>
             <p className="text-xs text-muted-foreground">

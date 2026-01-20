@@ -1,0 +1,58 @@
+[
+    {
+      "id": "101010",
+      "name": "Top Case Light G310 GS",
+      "category": "baus",
+      "price": 1459.45,
+      "image": "https://lh3.googleusercontent.com/d/1BQrJDJF3qd-oMFBMUB7ADLuvfy_KeMBj",
+      "imageSecondary": "https://lh3.googleusercontent.com/d/177uPaXO3RKbyABJnw3sCLZT-2C_Vhv6E",
+      "stock": 4,
+      "description": "Top case leve e prático para a G310 GS",
+      "compatibleModels": ["bmw-g310-gs"],
+      "position": "bottom-center"
+    },
+    {
+      "id": "102010",
+      "name": "Kit Connectedrive Navigator (GPS)",
+      "category": "eletronicos",
+      "price": 6035.98,
+      "image": "https://lh3.googleusercontent.com/d/1n-tS0g5_8FJLGYHMWD895rhN2uDDIQ8J",
+      "stock": 6,
+      "description": "Sistema de navegação integrado BMW",
+      "compatibleModels": ["bmw-f850-gs-premium"],
+      "position": "top-center"
+    },
+    {
+      "id": "102011",
+      "name": "Protetor de Farol",
+      "category": "protecao",
+      "price": 1785.43,
+      "image": "https://lh3.googleusercontent.com/d/1iYGK9nfW-9XRsy6Ps3wMB_UoSLRtO0qR",
+      "stock": 6,
+      "description": "Proteção reforçada para o farol",
+      "compatibleModels": ["bmw-f850-gs-premium"]
+    },
+    {
+      "id": "102012",
+      "name": "Top Case Vario",
+      "category": "baus",
+      "price": 5519.96,
+      "image": "https://lh3.googleusercontent.com/d/1rZtbBDBYV2HnFYgDiyvy_EzSdPcJJKpi",
+      "stock": 8,
+      "description": "Baú traseiro expansível BMW",
+      "compatibleModels": ["bmw-f850-gs-premium"]
+    },
+    {
+      "id": "102018",
+      "name": "Farol de Milha",
+      "category": "iluminacao",
+      "price": 1908,
+      "image": "https://lh3.googleusercontent.com/d/1osK5mZIOIq2-wUc34XX1A50gVelu60MZ",
+      "stock": 6,
+      "description": "Iluminação auxiliar para trilhas e estradas",
+      "compatibleModels": [
+        "bmw-f850-gs-premium",
+        "bmw-r1250-gs-triple-black"
+      ]
+    }
+  ]

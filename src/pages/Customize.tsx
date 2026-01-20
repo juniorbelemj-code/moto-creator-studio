@@ -13,15 +13,8 @@ import {
   AccessoryCategory 
 } from '@/data/mockData';
 import { Loader2 } from 'lucide-react';
-import motorcycleF850gs from '@/assets/motorcycle-f850gs.png';
-import motorcycleR1300gs from '@/assets/motorcycle-r1300gs.png';
 
-const motorcycleImages: Record<string, string> = {
-  'f850gs-adventure': motorcycleF850gs,
-  'r1300gs': motorcycleR1300gs,
-  's1000rr': motorcycleF850gs,
-  'r1250rt': motorcycleR1300gs,
-};
+// As imagens agora vêm da propriedade image (url) do JSON da moto
 
 const Customize = () => {
   const { motorcycleId } = useParams<{ motorcycleId: string }>();
@@ -59,10 +52,18 @@ const Customize = () => {
 
   const toggleAccessory = (id: string) => {
     setSelectedIds(prev => {
+      const accessory = accessories.find(a => a.id === id);
+      if (!accessory) return prev;
+      // Remove qualquer outro acessório dessa categoria
       const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
+      // exclui todos os ids da mesma categoria
+      accessories.forEach(a => {
+        if (a.category === accessory.category) {
+          next.delete(a.id);
+        }
+      });
+      // Adiciona ou remove
+      if (!prev.has(id)) {
         next.add(id);
       }
       return next;
@@ -93,7 +94,9 @@ const Customize = () => {
 
   const isFullPackage = selectedIds.size === accessories.length && accessories.length > 0;
 
-  const motorcycleImageUrl = motorcycleId ? (motorcycleImages[motorcycleId] || motorcycleF850gs) : motorcycleF850gs;
+  const motorcycleImageUrl = motorcycle?.image && motorcycle?.image.startsWith('http')
+    ? motorcycle.image
+    : undefined;
 
   if (notFound) {
     return <Navigate to="/" replace />;
@@ -148,11 +151,11 @@ const Customize = () => {
               <div className="relative min-h-[400px] md:min-h-[500px] p-4 md:p-6">
                 {/* Central Motorcycle Image - lower z-index */}
                 <div className="absolute inset-0 flex items-center justify-center z-0">
-                  <div className="relative w-[60%] md:w-[55%] max-w-[450px]">
-                    <img 
+                  <div className="relative">
+                    <img
                       src={motorcycleImageUrl}
                       alt={motorcycle?.name}
-                      className="w-full h-auto object-contain drop-shadow-2xl"
+                      className="motorcycle-main-img object-contain drop-shadow-2xl"
                     />
                   </div>
                 </div>
@@ -214,6 +217,8 @@ const Customize = () => {
                 onSelectFullPackage={selectFullPackage}
                 isFullPackage={isFullPackage}
                 totalAccessoriesCount={accessories.length}
+                motorcyclePrice={motorcycle?.price || 0}
+                motorcycleName={motorcycle?.name}
               />
             </div>
           </div>

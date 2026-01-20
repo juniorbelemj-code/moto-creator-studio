@@ -1,3 +1,17 @@
+/* Destaca a imagem principal da moto no desktop */
+.motorcycle-main-img {
+  width: 650px;
+  max-width: 96vw;
+  height: auto;
+  transition: width 0.2s;
+}
+
+@media (max-width: 1024px) {
+  .motorcycle-main-img {
+    width: 100vw;
+    max-width: 100vw;
+  }
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

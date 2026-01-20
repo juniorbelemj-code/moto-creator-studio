@@ -1,0 +1,33 @@
+[
+    {
+      "id": "bmw-g310-gs",
+      "name": "BMW G310 GS",
+      "model": "G310 GS",
+      "year": 2024,
+      "price": 41000,
+      "image": "https://lh3.googleusercontent.com/d/1DagFbz8Zk7fsA_COARRuOIsnRHZyqCse",
+      "imageWithAccessories": "https://lh3.googleusercontent.com/d/12NEKXWrCnV51JINOdGLLc-wBSFdAft5p",
+      "category": "Adventure",
+      "description": "Moto versátil para uso urbano e pequenas aventuras"
+    },
+    {
+      "id": "bmw-f850-gs-premium",
+      "name": "BMW F 850 GS Premium",
+      "model": "F 850 GS Premium",
+      "year": 2024,
+      "price": 91500,
+      "image": "https://lh3.googleusercontent.com/d/1Gb3JC4ovbsBPdvyWLOpIa0QYJfyZ1ywv",
+      "category": "Adventure",
+      "description": "Adventure premium para longas viagens e off-road"
+    },
+    {
+      "id": "bmw-r1250-gs-triple-black",
+      "name": "BMW R 1250 GS Premium Triple Black",
+      "model": "R 1250 GS Triple Black",
+      "year": 2024,
+      "price": 121000,
+      "image": "https://lh3.googleusercontent.com/d/1LyLInNuF5XwiUNWeP0ges4ib8luNYwUi",
+      "category": "Adventure",
+      "description": "Adventure topo de linha com máximo conforto e tecnologia"
+    }
+  ]

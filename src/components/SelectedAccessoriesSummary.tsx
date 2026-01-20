@@ -8,16 +8,22 @@ interface SelectedAccessoriesSummaryProps {
   onSelectFullPackage: () => void;
   isFullPackage: boolean;
   totalAccessoriesCount: number;
+  motorcyclePrice: number;
+  motorcycleName?: string;
 }
+
 
 export const SelectedAccessoriesSummary = ({ 
   accessories, 
   onRemove, 
   onSelectFullPackage,
   isFullPackage,
-  totalAccessoriesCount
+  totalAccessoriesCount,
+  motorcyclePrice,
+  motorcycleName
 }: SelectedAccessoriesSummaryProps) => {
-  const total = accessories.reduce((sum, acc) => sum + acc.price, 0);
+  const accessoriesTotal = accessories.reduce((sum, acc) => sum + acc.price, 0);
+  const total = motorcyclePrice + accessoriesTotal;
 
   return (
     <div className="bg-card border border-border rounded-2xl p-4 md:p-6 shadow-card">
@@ -37,6 +43,12 @@ export const SelectedAccessoriesSummary = ({
 
       {/* Selected accessories */}
       <div className="space-y-3">
+        <div className="flex flex-col gap-1 mb-2">
+          <span className="text-xs text-muted-foreground">Moto selecionada</span>
+          <span className="font-medium text-foreground">
+            {motorcycleName ? motorcycleName : 'Moto'} — R$ {motorcyclePrice.toLocaleString('pt-BR')}
+          </span>
+        </div>
         <div className="flex items-center justify-between">
           <h3 className="font-medium text-foreground">
             Selecionados ({accessories.length}/{totalAccessoriesCount})
@@ -84,13 +96,20 @@ export const SelectedAccessoriesSummary = ({
 
       {/* Total */}
       <div className="mt-4 pt-4 border-t border-border">
-        <div className="flex items-center justify-between">
-          <span className="text-sm text-muted-foreground">Total em acessórios</span>
-          <span className="text-xl font-bold text-foreground">
-            R$ {total.toLocaleString('pt-BR')}
-          </span>
+        <div className="flex flex-col gap-1 ">
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-muted-foreground">Total acessórios</span>
+            <span className="text-base text-foreground">
+              R$ {accessoriesTotal.toLocaleString('pt-BR')}
+            </span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-lg font-semibold text-foreground">Total final</span>
+            <span className="text-xl font-bold text-primary">
+              R$ {total.toLocaleString('pt-BR')}
+            </span>
+          </div>
         </div>
-        
         <button className="w-full mt-4 py-3 gradient-bmw text-primary-foreground rounded-xl font-medium hover:opacity-90 transition-opacity">
           Finalizar Configuração
         </button>
