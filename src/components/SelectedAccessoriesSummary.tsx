@@ -1,5 +1,8 @@
+import React from 'react';
+import { ExportQuotePDFButton } from './QuotePDF';
 import { Accessory } from '@/data/mockData';
 import { X, Package } from 'lucide-react';
+import { InstallmentSelect } from './ui/installment-select';
 import { cn } from '@/lib/utils';
 
 interface SelectedAccessoriesSummaryProps {
@@ -24,6 +27,10 @@ export const SelectedAccessoriesSummary = ({
 }: SelectedAccessoriesSummaryProps) => {
   const accessoriesTotal = accessories.reduce((sum, acc) => sum + acc.price, 0);
   const total = motorcyclePrice + accessoriesTotal;
+  // Permite escolher quantidade de parcelas (até 12x sem juros)
+  const [installments, setInstallments] = React.useState(12);
+  const [customMax, setCustomMax] = React.useState(12);
+  const installmentValue = total > 0 ? total / installments : 0;
 
   return (
     <div className="bg-card border border-border rounded-2xl p-4 md:p-6 shadow-card">
@@ -41,7 +48,7 @@ export const SelectedAccessoriesSummary = ({
         <span>Pacote Full - Todos os Acessórios</span>
       </button>
 
-      {/* Selected accessories */}
+{/* Selected accessories */}
       <div className="space-y-3">
         <div className="flex flex-col gap-1 mb-2">
           <span className="text-xs text-muted-foreground">Moto selecionada</span>
@@ -81,6 +88,16 @@ export const SelectedAccessoriesSummary = ({
                   <p className="text-xs text-muted-foreground">
                     R$ {accessory.price.toLocaleString('pt-BR')}
                   </p>
+                  <div className="flex items-center gap-1 mt-0.5">
+                    <span className="text-[10px] font-semibold text-green-600 uppercase tracking-wide">
+                      📦 Disponível:
+                    </span>
+                    <span className="text-xs font-medium text-foreground">
+                      {Array.isArray(accessory.stock)
+                        ? accessory.stock.map(s => `${s.empresa} (${s.quantity})`).join(' • ')
+                        : `${accessory.stock} un.`}
+                    </span>
+                  </div>
                 </div>
                 <button
                   onClick={() => onRemove(accessory.id)}
@@ -94,25 +111,78 @@ export const SelectedAccessoriesSummary = ({
         )}
       </div>
 
-      {/* Total */}
+{/* Total */}
       <div className="mt-4 pt-4 border-t border-border">
-        <div className="flex flex-col gap-1 ">
+        <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">Total acessórios</span>
             <span className="text-base text-foreground">
               R$ {accessoriesTotal.toLocaleString('pt-BR')}
             </span>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="text-lg font-semibold text-foreground">Total final</span>
-            <span className="text-xl font-bold text-primary">
-              R$ {total.toLocaleString('pt-BR')}
-            </span>
+          
+          {/* Total Final com Destaque */}
+          <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-xl p-4 mt-2">
+            <div className="flex items-baseline justify-between mb-1">
+              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
+                Investimento Total
+              </span>
+              <div className="text-right">
+                <div className="text-3xl font-bold text-primary">
+                  R$ {total.toLocaleString('pt-BR')}
+                </div>
+              </div>
+            </div>
+            
+            {/* Parcelamento em destaque */}
+            {total > 0 && (
+              <div className="mt-3 pt-3 border-t border-primary/20">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-xs font-medium text-muted-foreground uppercase">
+                    Simule suas parcelas
+                  </span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={60}
+                    className="border-2 border-primary/30 rounded-lg px-2 py-1 w-30 text-center text-sm font-semibold focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    title="Número de parcelas"
+                    value={installments}
+                    onChange={e => {
+                      let val = parseInt(e.target.value, 10);
+                      if (isNaN(val) || val < 1) val = 1;
+                      setInstallments(val);
+                    }}
+                  />
+                </div>
+                <div className="bg-white/50 rounded-lg p-3 text-center">
+                  <div className="text-xs text-muted-foreground mb-1">
+                    {installments}x sem juros de
+                  </div>
+                  <div className="text-2xl font-bold text-primary">
+                    R$ {installmentValue.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </div>
+                  <div className="text-xs text-green-600 font-medium mt-1">
+                    💳 Parcela sem entrada
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
         <button className="w-full mt-4 py-3 gradient-bmw text-primary-foreground rounded-xl font-medium hover:opacity-90 transition-opacity">
           Finalizar Configuração
         </button>
+        {/* Botão Exportar PDF */}
+        <ExportQuotePDFButton
+          motorcycleName={motorcycleName ?? 'Moto'}
+          motorcyclePrice={motorcyclePrice}
+          accessories={accessories}
+          accessoriesTotal={accessoriesTotal}
+          total={total}
+          installments={installments}
+          installmentValue={installmentValue}
+        />
       </div>
     </div>
   );

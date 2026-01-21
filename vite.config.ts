@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    allowedHosts: ["nv.juniorbelem.com"], 
     hmr: {
       overlay: false,
     },

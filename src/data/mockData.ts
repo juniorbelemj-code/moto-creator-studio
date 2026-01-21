@@ -17,7 +17,8 @@ export interface Accessory {
   category: AccessoryCategory;
   price: number;
   image: string;
-  stock: number;
+  previewImage?: string;
+  stock: Array<{ empresa: string; quantity: number }> | number;
   description: string;
   compatibleModels: string[];
   position: AccessoryPosition;

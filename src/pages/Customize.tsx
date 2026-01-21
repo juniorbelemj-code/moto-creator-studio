@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { CarouselMoto } from '@/components/ui/carousel-moto';
 import { useParams, Navigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { AccessoryItem } from '@/components/AccessoryItem';
@@ -88,15 +89,18 @@ const Customize = () => {
     return accessories.filter(a => a.category === selectedCategory);
   }, [accessories, selectedCategory]);
 
+  // selectedAccessories para a Summary e carrossel principal
   const selectedAccessories = useMemo(() => {
     return accessories.filter(a => selectedIds.has(a.id));
   }, [accessories, selectedIds]);
 
   const isFullPackage = selectedIds.size === accessories.length && accessories.length > 0;
 
-  const motorcycleImageUrl = motorcycle?.image && motorcycle?.image.startsWith('http')
-    ? motorcycle.image
-    : undefined;
+  // Carrossel principal: imagem da moto + previews dos acessórios selecionados
+  const motoMainImages = [
+    motorcycle?.image,
+    ...selectedAccessories.map(acc => acc.previewImage).filter(Boolean)
+  ].filter(Boolean) as string[];
 
   if (notFound) {
     return <Navigate to="/" replace />;
@@ -151,24 +155,13 @@ const Customize = () => {
               <div className="relative min-h-[400px] md:min-h-[500px] p-4 md:p-6">
                 {/* Central Motorcycle Image - lower z-index */}
                 <div className="absolute inset-0 flex items-center justify-center z-0">
-                  <div className="relative">
-                    <img
-                      src={motorcycleImageUrl}
-                      alt={motorcycle?.name}
-                      className="motorcycle-main-img object-contain drop-shadow-2xl"
-                    />
+                  <div className="relative w-full max-w-2xl mx-auto">
+                    <CarouselMoto images={motoMainImages} />
                   </div>
                 </div>
 
                 {/* Accessories positioned around the bike - higher z-index */}
-                {accessories.map((accessory) => (
-                  <AccessoryOnBike
-                    key={accessory.id}
-                    accessory={accessory}
-                    isSelected={selectedIds.has(accessory.id)}
-                    onToggle={() => toggleAccessory(accessory.id)}
-                  />
-                ))}
+                {/* Removidos componentes flutuantes sobre a imagem principal */}
               </div>
 
               {/* Full Package CTA */}

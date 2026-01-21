@@ -15,8 +15,11 @@ interface AccessoryItemProps {
 
 
 export const AccessoryItem = ({ accessory, isSelected, selectedVariantId, onToggle, onSelectVariant }: AccessoryItemProps) => {
-  const isLowStock = accessory.stock <= 5;
-  const isOutOfStock = accessory.stock === 0;
+  const totalStock = Array.isArray(accessory.stock)
+    ? accessory.stock.reduce((s, it) => s + (it.quantity ?? 0), 0)
+    : (typeof accessory.stock === 'number' ? accessory.stock : 0);
+  const isLowStock = totalStock <= 5;
+  const isOutOfStock = totalStock === 0;
 
   return (
     <div
@@ -95,7 +98,7 @@ export const AccessoryItem = ({ accessory, isSelected, selectedVariantId, onTogg
         isLowStock ? "text-orange-500" : "text-muted-foreground"
       )}>
         {isLowStock && <AlertTriangle className="h-3 w-3" />}
-        <span>{accessory.stock} em estoque</span>
+        <span>Acessórios disponíveis: {totalStock}</span>
       </div>
 
       {/* Removido botão de Selecionar. A seleção será feita ao clicar no card. */}
