@@ -115,7 +115,7 @@ const Index = () => {
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Configurador de acessórios para motos BMW
+              Criado por <a href="https://juniorbelem.com" className="underline">juniorbelem</a>
             </p>
           </div>
         </div>
