@@ -2,7 +2,7 @@
   {
     "id": "101010",
     "name": "Top Case Light G310 GS",
-    "category": "baus",
+    "category": "bau",
     "price": 1459.45,
     "image": "https://lh3.googleusercontent.com/d/1BQrJDJF3qd-oMFBMUB7ADLuvfy_KeMBj",
     "previewImage": "https://lh3.googleusercontent.com/d/12NEKXWrCnV51JINOdGLLc-wBSFdAft5p",
@@ -28,7 +28,7 @@
       { "empresa": "Loja C", "quantity": 2 }
     ],
     "description": "Sistema de navegação original BMW",
-    "compatibleModels": ["bmw-f850-gs-premium"]
+    "compatibleModels": ["bmw-f850-gs-premium", "bmw-r1250-gs-triple-black"]
   },
 
   {
@@ -44,7 +44,7 @@
       { "empresa": "Loja C", "quantity": 0 }
     ],
     "description": "Proteção reforçada para o farol",
-    "compatibleModels": ["bmw-f850-gs-premium"]
+    "compatibleModels": ["bmw-f850-gs-premium", "bmw-r1250-gs-triple-black"]
   },
 
   {
@@ -60,7 +60,7 @@
       { "empresa": "Loja C", "quantity": 5 }
     ],
     "description": "Baú traseiro expansível BMW",
-    "compatibleModels": ["bmw-f850-gs-premium"]
+    "compatibleModels": ["bmw-f850-gs-premium", "bmw-r1250-gs-triple-black"]
   },
 
   {
@@ -76,13 +76,13 @@
       { "empresa": "Loja C", "quantity": 4 }
     ],
     "description": "Encosto traseiro para maior conforto do passageiro",
-    "compatibleModels": ["bmw-f850-gs-premium"]
+    "compatibleModels": ["bmw-f850-gs-premium", "bmw-r1250-gs-triple-black"]
   },
 
   {
     "id": "102015",
     "name": "Jogo de Malas",
-    "category": "baus",
+    "category": "bau2",
     "price": 4687.16,
     "image": "https://lh3.googleusercontent.com/d/12mv8lnQkVh0uQVtmW_N5vKbVMXIp-9Cg",
     "previewImage": "https://lh3.googleusercontent.com/d/1IOKs3upq6eeZpxfdIkNu89eqlWG9cGkO",
@@ -101,7 +101,7 @@
   {
     "id": "102017",
     "name": "Protetor de Motor",
-    "category": "protecao",
+    "category": "protecao2",
     "price": 2889.66,
     "image": "https://lh3.googleusercontent.com/d/1BaKKVp0C0zyg5zk5ptGElrDN_JaG_rYn",
     "previewImage": "https://lh3.googleusercontent.com/d/18GWB7nba996iwvcI8Q3J1c3Xe7pjXoD8",
@@ -111,7 +111,7 @@
       { "empresa": "Loja C", "quantity": 1 }
     ],
     "description": "Proteção lateral do motor",
-    "compatibleModels": ["bmw-f850-gs-premium"]
+    "compatibleModels": ["bmw-f850-gs-premium", "bmw-r1250-gs-triple-black"]
   },
 
   {

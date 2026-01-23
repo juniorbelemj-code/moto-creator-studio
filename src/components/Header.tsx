@@ -24,7 +24,7 @@ export const Header = () => {
                 <span className="text-white font-bold text-sm">BMW</span>
               </div>
               <div className="hidden sm:block">
-                <p className="font-semibold text-foreground leading-tight">Motorrad</p>
+                <p className="font-semibold text-foreground leading-tight"></p>
                 <p className="text-xs text-muted-foreground">Acessórios</p>
               </div>
             </div>

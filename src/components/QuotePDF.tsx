@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     /* ---------- TABLE ---------- */
     table: {
         marginTop: 6,
-        borderRadius: 6,
+        borderRadius: 8,
         overflow: 'hidden',
         border: '1px solid #e5e7eb',
     },
@@ -97,16 +97,17 @@ const styles = StyleSheet.create({
     tableHeader: {
         flexDirection: 'row',
         backgroundColor: '#e2e8f0',
-        paddingVertical: 6,
-        paddingHorizontal: 8,
+        paddingVertical: 8,
+        paddingHorizontal: 10,
         fontWeight: 'bold',
     },
 
     tableRow: {
         flexDirection: 'row',
-        paddingVertical: 6,
-        paddingHorizontal: 8,
+        paddingVertical: 10,
+        paddingHorizontal: 10,
         borderBottom: '1px solid #e5e7eb',
+        alignItems: 'flex-start',
     },
 
     tableRowAlt: {
@@ -114,18 +115,47 @@ const styles = StyleSheet.create({
     },
 
     colName: {
-        width: '70%',
+        width: '40%',
     },
 
     colPrice: {
-        width: '30%',
+        width: '20%',
         textAlign: 'right',
+    },
+
+    colStock: {
+        width: '40%',
+        alignItems: 'flex-end',
+    },
+
+    /* ---------- STOCK (COMPACTO À DIREITA) ---------- */
+    stockItem: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        gap: 6,
+        marginBottom: 4,
+        paddingVertical: 3,
+        paddingHorizontal: 8,
+        borderRadius: 999,
+        backgroundColor: '#f1f5f9',
+    },
+
+    stockCompany: {
+        fontWeight: 'bold',
+        color: '#1e293b',
+        fontSize: 10,
+    },
+
+    stockQty: {
+        color: '#2563eb',
+        fontSize: 10,
     },
 
     tableTotalRow: {
         flexDirection: 'row',
-        paddingVertical: 8,
-        paddingHorizontal: 8,
+        paddingVertical: 10,
+        paddingHorizontal: 10,
         backgroundColor: '#f1f5f9',
     },
 
@@ -157,39 +187,16 @@ export const QuotePDFDoc: React.FC<QuotePDFProps> = ({
     <Document>
         <Page size="A4" style={styles.page}>
 
-            {/* ==================================================
-          HEADER
-          👉 AQUI FICA A LOGO DA EMPRESA
-          Pode ser:
-          - URL
-          - base64
-          - import local (recomendado)
-      ================================================== */}
+            {/* HEADER */}
             <View style={styles.header}>
                 <Text style={styles.headerTitle}>Orçamento</Text>
-
                 <Image
                     style={styles.logo}
-                    src={
-                        /* 🔴 COLOQUE SUA LOGO AQUI 🔴 */
-
-                        // Exemplo URL:
-                        // 'https://suaempresa.com/logo.png'
-
-                        // Exemplo base64:
-                        // 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...'
-
-                        // Exemplo import local:
-                        // require('@/assets/logo.png')
-
-                        'https://lh3.googleusercontent.com/d/1Qin8rDKZjCzu0_0FUEBXTsRBNwU6L8US'
-                    }
+                    src="https://lh3.googleusercontent.com/d/1Qin8rDKZjCzu0_0FUEBXTsRBNwU6L8US"
                 />
             </View>
 
-            {/* ==================================================
-          MOTOCICLETA
-      ================================================== */}
+            {/* MOTOCICLETA */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Motocicleta</Text>
 
@@ -206,22 +213,25 @@ export const QuotePDFDoc: React.FC<QuotePDFProps> = ({
                 </View>
             </View>
 
-            {/* ==================================================
-          ACESSÓRIOS
-      ================================================== */}
+            {/* ACESSÓRIOS */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Acessórios Selecionados</Text>
 
-                {accessories.length === 0 ? (
-                    <Text>Nenhum acessório selecionado.</Text>
-                ) : (
-                    <View style={styles.table}>
-                        <View style={styles.tableHeader}>
-                            <Text style={styles.colName}>Descrição</Text>
-                            <Text style={styles.colPrice}>Preço (R$)</Text>
-                        </View>
+                <View style={styles.table}>
+                    <View style={styles.tableHeader}>
+                        <Text style={styles.colName}>Descrição</Text>
+                        <Text style={styles.colPrice}>Preço</Text>
+                        <Text style={styles.colStock}>Estoque</Text>
+                    </View>
 
-                        {accessories.map((acc, index) => (
+                    {accessories.map((acc, index) => {
+                        const stockList = Array.isArray(acc.stock)
+                            ? acc.stock
+                                  .filter((s) => s.quantity > 0)
+                                  .sort((a, b) => b.quantity - a.quantity)
+                            : [];
+
+                        return (
                             <View
                                 key={acc.id}
                                 style={[
@@ -230,27 +240,48 @@ export const QuotePDFDoc: React.FC<QuotePDFProps> = ({
                                 ]}
                             >
                                 <Text style={styles.colName}>{acc.name}</Text>
-                                <Text style={styles.colPrice}>
-                                    {acc.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                                </Text>
-                            </View>
-                        ))}
 
-                        <View style={styles.tableTotalRow}>
-                            <Text style={[styles.colName, styles.tableTotalText]}>
-                                Total de acessórios
-                            </Text>
-                            <Text style={[styles.colPrice, styles.tableTotalText]}>
-                                R$ {accessoriesTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                            </Text>
-                        </View>
+                                <Text style={styles.colPrice}>
+                                    {acc.price.toLocaleString('pt-BR', {
+                                        minimumFractionDigits: 2,
+                                    })}
+                                </Text>
+
+                                <View style={styles.colStock}>
+                                    {stockList.length ? (
+                                        stockList.map((s, i) => (
+                                            <View key={i} style={styles.stockItem}>
+                                                <Text style={styles.stockCompany}>
+                                                    {s.empresa}
+                                                </Text>
+                                                <Text style={styles.stockQty}>
+                                                    {s.quantity} un
+                                                </Text>
+                                            </View>
+                                        ))
+                                    ) : (
+                                        <Text>—</Text>
+                                    )}
+                                </View>
+                            </View>
+                        );
+                    })}
+
+                    <View style={styles.tableTotalRow}>
+                        <Text style={[styles.colName, styles.tableTotalText]}>
+                            Total de acessórios
+                        </Text>
+                        <Text style={[styles.colPrice, styles.tableTotalText]}>
+                            R$ {accessoriesTotal.toLocaleString('pt-BR', {
+                                minimumFractionDigits: 2,
+                            })}
+                        </Text>
+                        <Text style={styles.colStock} />
                     </View>
-                )}
+                </View>
             </View>
 
-            {/* ==================================================
-          RESUMO FINAL
-      ================================================== */}
+            {/* RESUMO */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Resumo Final</Text>
 
@@ -266,15 +297,11 @@ export const QuotePDFDoc: React.FC<QuotePDFProps> = ({
                     <Text style={styles.value}>
                         {installments}x de R$ {installmentValue.toLocaleString('pt-BR', {
                             minimumFractionDigits: 2,
-                        })}{' '}
-                        sem juros
+                        })} sem juros
                     </Text>
                 </View>
             </View>
 
-            {/* ==================================================
-          FOOTER
-      ================================================== */}
             <Text style={styles.footer}>
                 Orçamento gerado em {new Date().toLocaleDateString('pt-BR')}
             </Text>
@@ -304,6 +331,6 @@ export const ExportQuotePDFButton: React.FC<QuotePDFProps> = (props) => (
             fontSize: 15,
         }}
     >
-        {({ loading }) => (loading ? 'Gerando PDF...' : 'Exportar Orçamento em PDF')}
+        {({ loading }) => (loading ? 'Gerando PDF...' : 'Ver proposta com essa configuração')}
     </PDFDownloadLink>
 );

@@ -8,7 +8,7 @@
       "image": "https://lh3.googleusercontent.com/d/1DagFbz8Zk7fsA_COARRuOIsnRHZyqCse",
       "imageWithAccessories": "https://lh3.googleusercontent.com/d/12NEKXWrCnV51JINOdGLLc-wBSFdAft5p",
       "category": "Adventure",
-      "description": "Moto versátil para uso urbano e pequenas aventuras"
+      "description": "Configuração ilustrativa com acessórios compatíveis."
     },
     {
       "id": "bmw-f850-gs-premium",
@@ -18,7 +18,7 @@
       "price": 91500,
       "image": "https://lh3.googleusercontent.com/d/12jDd9aBsXpE81Wp7Fob4mR5_QWtsoDtN",
       "category": "Adventure",
-      "description": "Adventure premium para longas viagens e off-road"
+      "description": "Configuração ilustrativa com acessórios compatíveis."
     },
     {
       "id": "bmw-r1250-gs-triple-black",
@@ -28,6 +28,6 @@
       "price": 121000,
       "image": "https://lh3.googleusercontent.com/d/1noiB4VITTiAKpuC4GJRfasZTFakBaTGI",
       "category": "Adventure",
-      "description": "Adventure topo de linha com máximo conforto e tecnologia"
+      "description": "Configuração ilustrativa com acessórios compatíveis."
     }
   ]

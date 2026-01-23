@@ -164,7 +164,7 @@ const Customize = () => {
                 {/* Removidos componentes flutuantes sobre a imagem principal */}
               </div>
 
-              {/* Full Package CTA */}
+              {/* Full Package CTA
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
                 <button
                   onClick={selectFullPackage}
@@ -176,13 +176,13 @@ const Customize = () => {
                 >
                   {isFullPackage ? '✓ ' : ''}Pacote Full Todos os Acessórios
                 </button>
-              </div>
+              </div> */}
             </div>
 
             {/* Accessories Grid */}
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-4">
-                Acessórios Disponíveis
+               A compra junto á moto garante compatibilidade e garantia.
                 <span className="text-sm font-normal text-muted-foreground ml-2">
                   ({filteredAccessories.length} itens)
                 </span>

@@ -30,12 +30,13 @@ const Index = () => {
               Configurador de Acessórios
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-              Personalize sua{' '}
-              <span className="text-bmw-blue">BMW Motorrad</span>
+              Configure <span className="text-bmw-blue">a BMW</span> que você quer, com os acessórios certos, já no financiamento.{' '}
+              {/* <span className="text-bmw-blue">BMW Motorrad</span> */}
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Escolha sua moto e configure com os melhores acessórios originais BMW. 
-              Visualize em tempo real e monte o setup perfeito para suas aventuras.
+             Motocicleta + acessórios originais BMW com visualização em tempo real 
+             e impacto direto na parcela mensal. 
+             
             </p>
           </div>
         </div>
@@ -46,9 +47,9 @@ const Index = () => {
         <div className="container px-4 md:px-8">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-2xl font-bold text-foreground">Selecione sua Moto</h2>
+              <h2 className="text-2xl font-bold text-foreground">Veja como sua BMW pode ficar completa antes de assinar o financiamento</h2>
               <p className="text-muted-foreground mt-1">
-                Escolha o modelo para começar a personalização
+                Escolha um modelo e visualize acessórios originais BMW integrados ao financiamento.
               </p>
             </div>
           </div>
@@ -75,7 +76,7 @@ const Index = () => {
               <div className="w-14 h-14 rounded-2xl gradient-bmw flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">🎯</span>
               </div>
-              <h3 className="font-semibold text-foreground mb-2">Compatibilidade Garantida</h3>
+              <h3 className="font-semibold text-foreground mb-2">Compatibilidade BMW garantida</h3>
               <p className="text-sm text-muted-foreground">
                 Todos os acessórios são verificados para sua moto específica
               </p>
@@ -84,7 +85,7 @@ const Index = () => {
               <div className="w-14 h-14 rounded-2xl gradient-bmw flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">⚡</span>
               </div>
-              <h3 className="font-semibold text-foreground mb-2">Visualização em Tempo Real</h3>
+              <h3 className="font-semibold text-foreground mb-2">Visualização real dos acessórios</h3>
               <p className="text-sm text-muted-foreground">
                 Veja como cada acessório fica na sua moto instantaneamente
               </p>
@@ -93,7 +94,7 @@ const Index = () => {
               <div className="w-14 h-14 rounded-2xl gradient-bmw flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">📦</span>
               </div>
-              <h3 className="font-semibold text-foreground mb-2">Pacotes Completos</h3>
+              <h3 className="font-semibold text-foreground mb-2">Valores integrados ao financiamento </h3>
               <p className="text-sm text-muted-foreground">
                 Monte item por item ou selecione o pacote full com um clique
               </p>
@@ -111,7 +112,7 @@ const Index = () => {
                 <span className="text-white font-bold text-xs">BMW</span>
               </div>
               <span className="text-sm text-muted-foreground">
-                Motorrad Acessórios © 2026
+                BMW Acessórios © 2026
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
