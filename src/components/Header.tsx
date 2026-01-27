@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
+import { UserMenu } from './UserMenu';
 
 export const Header = () => {
   const location = useLocation();
@@ -35,6 +36,7 @@ export const Header = () => {
           <span className="text-sm text-muted-foreground hidden md:block">
             Configurador de Acessórios
           </span>
+          <UserMenu />
         </nav>
       </div>
     </header>
