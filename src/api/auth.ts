@@ -1,8 +1,8 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://appcanaabackend-production.up.railway.app';
-const TENANT_NAME = import.meta.env.VITE_TENANT_NAME || 'development.com.br';
-
 import { decodeJwt, DecodedJwt } from '../lib/jwt';
 import { secureStorage } from '../lib/secureStorage';
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://appcanaabackend-production.up.railway.app';
+const TENANT_NAME = import.meta.env.VITE_TENANT_NAME || 'development.com.br';
 
 export interface SignInRequest {
   role: number;
