@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { CarouselMoto } from '@/components/ui/carousel-moto';
 import { useParams, Navigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { AccessoryItem } from '@/components/AccessoryItem';
@@ -13,15 +14,8 @@ import {
   AccessoryCategory 
 } from '@/data/mockData';
 import { Loader2 } from 'lucide-react';
-import motorcycleF850gs from '@/assets/motorcycle-f850gs.png';
-import motorcycleR1300gs from '@/assets/motorcycle-r1300gs.png';
 
-const motorcycleImages: Record<string, string> = {
-  'f850gs-adventure': motorcycleF850gs,
-  'r1300gs': motorcycleR1300gs,
-  's1000rr': motorcycleF850gs,
-  'r1250rt': motorcycleR1300gs,
-};
+// As imagens agora vêm da propriedade image (url) do JSON da moto
 
 const Customize = () => {
   const { motorcycleId } = useParams<{ motorcycleId: string }>();
@@ -59,10 +53,18 @@ const Customize = () => {
 
   const toggleAccessory = (id: string) => {
     setSelectedIds(prev => {
+      const accessory = accessories.find(a => a.id === id);
+      if (!accessory) return prev;
+      // Remove qualquer outro acessório dessa categoria
       const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
+      // exclui todos os ids da mesma categoria
+      accessories.forEach(a => {
+        if (a.category === accessory.category) {
+          next.delete(a.id);
+        }
+      });
+      // Adiciona ou remove
+      if (!prev.has(id)) {
         next.add(id);
       }
       return next;
@@ -87,13 +89,18 @@ const Customize = () => {
     return accessories.filter(a => a.category === selectedCategory);
   }, [accessories, selectedCategory]);
 
+  // selectedAccessories para a Summary e carrossel principal
   const selectedAccessories = useMemo(() => {
     return accessories.filter(a => selectedIds.has(a.id));
   }, [accessories, selectedIds]);
 
   const isFullPackage = selectedIds.size === accessories.length && accessories.length > 0;
 
-  const motorcycleImageUrl = motorcycleId ? (motorcycleImages[motorcycleId] || motorcycleF850gs) : motorcycleF850gs;
+  // Carrossel principal: imagem da moto + previews dos acessórios selecionados
+  const motoMainImages = [
+    motorcycle?.image,
+    ...selectedAccessories.map(acc => acc.previewImage).filter(Boolean)
+  ].filter(Boolean) as string[];
 
   if (notFound) {
     return <Navigate to="/" replace />;
@@ -148,27 +155,16 @@ const Customize = () => {
               <div className="relative min-h-[400px] md:min-h-[500px] p-4 md:p-6">
                 {/* Central Motorcycle Image - lower z-index */}
                 <div className="absolute inset-0 flex items-center justify-center z-0">
-                  <div className="relative w-[60%] md:w-[55%] max-w-[450px]">
-                    <img 
-                      src={motorcycleImageUrl}
-                      alt={motorcycle?.name}
-                      className="w-full h-auto object-contain drop-shadow-2xl"
-                    />
+                  <div className="relative w-full max-w-2xl mx-auto">
+                    <CarouselMoto images={motoMainImages} />
                   </div>
                 </div>
 
                 {/* Accessories positioned around the bike - higher z-index */}
-                {accessories.map((accessory) => (
-                  <AccessoryOnBike
-                    key={accessory.id}
-                    accessory={accessory}
-                    isSelected={selectedIds.has(accessory.id)}
-                    onToggle={() => toggleAccessory(accessory.id)}
-                  />
-                ))}
+                {/* Removidos componentes flutuantes sobre a imagem principal */}
               </div>
 
-              {/* Full Package CTA */}
+              {/* Full Package CTA
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
                 <button
                   onClick={selectFullPackage}
@@ -180,13 +176,13 @@ const Customize = () => {
                 >
                   {isFullPackage ? '✓ ' : ''}Pacote Full Todos os Acessórios
                 </button>
-              </div>
+              </div> */}
             </div>
 
             {/* Accessories Grid */}
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-4">
-                Acessórios Disponíveis
+               A compra junto á moto garante compatibilidade e garantia.
                 <span className="text-sm font-normal text-muted-foreground ml-2">
                   ({filteredAccessories.length} itens)
                 </span>
@@ -214,6 +210,8 @@ const Customize = () => {
                 onSelectFullPackage={selectFullPackage}
                 isFullPackage={isFullPackage}
                 totalAccessoriesCount={accessories.length}
+                motorcyclePrice={motorcycle?.price || 0}
+                motorcycleName={motorcycle?.name}
               />
             </div>
           </div>

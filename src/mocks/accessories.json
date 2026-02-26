@@ -1,0 +1,150 @@
+[
+  {
+    "id": "101010",
+    "name": "Top Case Light G310 GS",
+    "category": "bau",
+    "price": 1459.45,
+    "image": "https://lh3.googleusercontent.com/d/1BQrJDJF3qd-oMFBMUB7ADLuvfy_KeMBj",
+    "previewImage": "https://lh3.googleusercontent.com/d/12NEKXWrCnV51JINOdGLLc-wBSFdAft5p",
+    "stock": [
+      { "empresa": "Loja A", "quantity": 0 },
+      { "empresa": "Loja B", "quantity": 2 },
+      { "empresa": "Loja C", "quantity": 1 }
+    ],
+    "description": "Top case leve e prático para a BMW G310 GS",
+    "compatibleModels": ["bmw-g310-gs"]
+  },
+
+  {
+    "id": "102010",
+    "name": "Kit Connectedrive Navigator (GPS)",
+    "category": "eletronicos",
+    "price": 6035.98,
+    "image": "https://lh3.googleusercontent.com/d/1n-tS0g5_8FJLGYHMWD895rhN2uDDIQ8J",
+    "previewImage": "https://lh3.googleusercontent.com/d/1maSPMy_nhSYe3KKyfvXsMhQ8SZ4fkQjf",
+    "stock": [
+      { "empresa": "Loja A", "quantity": 0 },
+      { "empresa": "Loja B", "quantity": 3 },
+      { "empresa": "Loja C", "quantity": 2 }
+    ],
+    "description": "Sistema de navegação original BMW",
+    "compatibleModels": ["bmw-f850-gs-premium", "bmw-r1250-gs-triple-black"]
+  },
+
+  {
+    "id": "102011",
+    "name": "Protetor de Farol",
+    "category": "protecao",
+    "price": 1785.43,
+    "image": "https://lh3.googleusercontent.com/d/1iYGK9nfW-9XRsy6Ps3wMB_UoSLRtO0qR",
+    "previewImage": "https://lh3.googleusercontent.com/d/1I4-Fv_WMpc7ZvDdP7P6PBR0hPGhoaQWD",
+    "stock": [
+      { "empresa": "Loja A", "quantity": 1 },
+      { "empresa": "Loja B", "quantity": 2 },
+      { "empresa": "Loja C", "quantity": 0 }
+    ],
+    "description": "Proteção reforçada para o farol",
+    "compatibleModels": ["bmw-f850-gs-premium", "bmw-r1250-gs-triple-black"]
+  },
+
+  {
+    "id": "102012",
+    "name": "Top Case Vario",
+    "category": "baus",
+    "price": 5519.96,
+    "image": "https://lh3.googleusercontent.com/d/1rZtbBDBYV2HnFYgDiyvy_EzSdPcJJKpi",
+    "previewImage": "https://lh3.googleusercontent.com/d/1rZtbBDBYV2HnFYgDiyvy_EzSdPcJJKpi",
+    "stock": [
+      { "empresa": "Loja A", "quantity": 1 },
+      { "empresa": "Loja B", "quantity": 1 },
+      { "empresa": "Loja C", "quantity": 5 }
+    ],
+    "description": "Baú traseiro expansível BMW",
+    "compatibleModels": ["bmw-f850-gs-premium", "bmw-r1250-gs-triple-black"]
+  },
+  {
+    "id": "102013",
+    "name": "Almofada para Encosto",
+    "category": "conforto",
+    "price": 715.69,
+    "image": "https://lh3.googleusercontent.com/d/1By9y590-DhdlqMaGaybq_I9nqyceidbB",
+    "previewImage": "https://lh3.googleusercontent.com/d/1T9oNEt3gXcfh04g8O6JviHrIWTQbMTiH",
+    "stock": [
+      { "empresa": "Loja A", "quantity": 3 },
+      { "empresa": "Loja B", "quantity": 0 },
+      { "empresa": "Loja C", "quantity": 4 }
+    ],
+    "description": "Encosto traseiro para maior conforto do passageiro",
+    "compatibleModels": ["bmw-f850-gs-premium"]
+  },
+
+    {
+    "id": "1020133",
+    "name": "Almofada para Encosto2",
+    "category": "conforto",
+    "price": 715.69,
+    "image": "https://lh3.googleusercontent.com/d/1By9y590-DhdlqMaGaybq_I9nqyceidbB",
+    "previewImage": "https://lh3.googleusercontent.com/d/1keP0lbAsaolIk9licnohf2P2_IAwkO69",
+    "stock": [
+      { "empresa": "Loja A", "quantity": 3 },
+      { "empresa": "Loja B", "quantity": 0 },
+      { "empresa": "Loja C", "quantity": 4 }
+    ],
+    "description": "Encosto traseiro para maior conforto do passageiro",
+    "compatibleModels": ["bmw-r1250-gs-triple-black"]
+  },
+
+  {
+    "id": "102015",
+    "name": "Jogo de Malas",
+    "category": "bau2",
+    "price": 4687.16,
+    "image": "https://lh3.googleusercontent.com/d/12mv8lnQkVh0uQVtmW_N5vKbVMXIp-9Cg",
+    "previewImage": "https://lh3.googleusercontent.com/d/1IOKs3upq6eeZpxfdIkNu89eqlWG9cGkO",
+    "stock": [
+      { "empresa": "Loja A", "quantity": 2 },
+      { "empresa": "Loja B", "quantity": 2 },
+      { "empresa": "Loja C", "quantity": 3 }
+    ],
+    "description": "Jogo de malas laterais original BMW",
+    "compatibleModels": [
+      "bmw-f850-gs-premium",
+      "bmw-r1250-gs-triple-black"
+    ]
+  },
+
+  {
+    "id": "102017",
+    "name": "Protetor de Motor",
+    "category": "protecao2",
+    "price": 2889.66,
+    "image": "https://lh3.googleusercontent.com/d/1BaKKVp0C0zyg5zk5ptGElrDN_JaG_rYn",
+    "previewImage": "https://lh3.googleusercontent.com/d/18GWB7nba996iwvcI8Q3J1c3Xe7pjXoD8",
+    "stock": [
+      { "empresa": "Loja A", "quantity": 1 },
+      { "empresa": "Loja B", "quantity": 0 },
+      { "empresa": "Loja C", "quantity": 1 }
+    ],
+    "description": "Proteção lateral do motor",
+    "compatibleModels": ["bmw-f850-gs-premium", "bmw-r1250-gs-triple-black"]
+  },
+
+  {
+    "id": "102018",
+    "name": "Farol de Milha",
+    "category": "iluminacao",
+    "price": 1908,
+    "image": "https://lh3.googleusercontent.com/d/1osK5mZIOIq2-wUc34XX1A50gVelu60MZ",
+    "previewImage": "https://lh3.googleusercontent.com/d/1qM794B-Ldvbyo_li_SEIN5lOs7ktXm-f",
+    "stock": [
+      { "empresa": "Loja A", "quantity": 3 },
+      { "empresa": "Loja B", "quantity": 0 },
+      { "empresa": "Loja C", "quantity": 0 }
+    ],
+    "description": "Iluminação auxiliar para trilhas e estradas",
+    "compatibleModels": [
+      "bmw-f850-gs-premium",
+      "bmw-r1250-gs-triple-black"
+    ]
+  }
+]

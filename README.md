@@ -1,73 +1,117 @@
-# Welcome to your Lovable project
+# Moto Creator Studio
 
-## Project info
+Plataforma interativa para personalização e configuração de motocicletas com seleção de acessórios, cotação de preços e geração de orçamentos em PDF.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🌐 Link de Produção
 
-## How can I edit this code?
+**URL**: https://expotechshowcase.com.br/
 
-There are several ways of editing your application.
+## 📋 Sobre o Projeto
 
-**Use Lovable**
+O Moto Creator Studio é uma aplicação web moderna que permite aos usuários:
+- Explorar um catálogo de motocicletas
+- Personalizar modelos com diversos acessórios
+- Visualizar mudanças em tempo real
+- Gerar orçamentos em PDF personalizados
+- Solicitar cotações com diferentes opções de parcelamento
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## 🚀 Como Executar Localmente
 
-Changes made via Lovable will be committed automatically to this repo.
+### Pré-requisitos
+- Node.js instalado ([instale com nvm](https://github.com/nvm-sh/nvm#installing-and-updating))
+- Bun package manager (recomendado) ou npm
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+### Passos para Setup
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# Step 1: Clone o repositório
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Step 2: Navegue até o diretório do projeto
+cd moto-creator-studio
 
-# Step 3: Install the necessary dependencies.
+# Step 3: Instale as dependências
+bun install
+# ou
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Step 4: Inicie o servidor de desenvolvimento
+bun run dev
+# ou
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+A aplicação estará disponível em `http://localhost:5173/`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Outros Comandos Disponíveis
 
-**Use GitHub Codespaces**
+```sh
+# Build para produção
+bun run build
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Executar testes
+bun run test
 
-## What technologies are used for this project?
+# Lint do código
+bun run lint
+```
 
-This project is built with:
+## 🛠️ Tecnologias Utilizadas
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Este projeto foi desenvolvido com:
 
-## How can I deploy this project?
+- **Vite** - Build tool rápido e moderno
+- **TypeScript** - Tipagem estática para JavaScript
+- **React** - Biblioteca de UI
+- **shadcn-ui** - Componentes de UI de alta qualidade
+- **Tailwind CSS** - Framework CSS utilitário
+- **Vitest** - Framework de testes unitários
+- **Bun** - Runtime JavaScript rápido
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## 📦 Estrutura do Projeto
 
-## Can I connect a custom domain to my Lovable project?
+```
+src/
+├── components/      # Componentes React reutilizáveis
+├── pages/          # Páginas da aplicação
+├── api/            # Integração com APIs
+├── hooks/          # React hooks customizados
+├── data/           # Dados estáticos/mock
+├── lib/            # Utilitários
+└── mocks/          # Dados de teste
+```
 
-Yes, you can!
+## 🚀 Deployment
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Para fazer deploy em produção:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```sh
+# Build da aplicação
+bun run build
+
+# O arquivo gerado estará em 'dist/'
+# Faça upload do conteúdo para seu servidor ou plataforma de hosting
+```
+
+## 📝 Variáveis de Ambiente
+
+Crie um arquivo `.env` na raiz do projeto com as variáveis necessárias (se aplicável).
+
+## 💡 Funcionalidades Principais
+
+- ✨ Catálogo interativo de motocicletas
+- 🎨 Personalização em tempo real
+- 📊 Seletor de acessórios com visualização
+- 💰 Cálculo dinâmico de preços
+- 📄 Geração de PDF com cotações
+- 📱 Design responsivo
+
+## 📧 Contato e Suporte
+
+Para dúvidas ou sugestões, acesse https://expotechshowcase.com.br/
+
+## 👨‍💻 Autor
+
+**Junior Oliveira**
+- GitHub: [JuniorOliveiraj](https://github.com/JuniorOliveiraj)
+- Site: https://www.juniorbelem.com/

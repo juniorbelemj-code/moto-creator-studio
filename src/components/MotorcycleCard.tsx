@@ -2,15 +2,7 @@ import { Link } from 'react-router-dom';
 import { Motorcycle } from '@/data/mockData';
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
-import motorcycleF850gs from '@/assets/motorcycle-f850gs.png';
-import motorcycleR1300gs from '@/assets/motorcycle-r1300gs.png';
 
-const motorcycleImages: Record<string, string> = {
-  'f850gs-adventure': motorcycleF850gs,
-  'r1300gs': motorcycleR1300gs,
-  's1000rr': motorcycleF850gs,
-  'r1250rt': motorcycleR1300gs,
-};
 
 interface MotorcycleCardProps {
   motorcycle: Motorcycle;
@@ -18,7 +10,7 @@ interface MotorcycleCardProps {
 
 export const MotorcycleCard = ({ motorcycle }: MotorcycleCardProps) => {
   const [imageLoaded, setImageLoaded] = useState(false);
-  const imageUrl = motorcycleImages[motorcycle.id] || motorcycleF850gs;
+  const imageUrl = (motorcycle.image && motorcycle.image.startsWith('http')) ? motorcycle.image : undefined;
 
   return (
     <Link to={`/customize/${motorcycle.id}`} className="group block">

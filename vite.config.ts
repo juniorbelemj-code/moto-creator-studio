@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    allowedHosts: ["nv.juniorbelem.com", "moto-creator-studio-production.up.railway.app", "www.expotechshowcase.com.br","expotechshowcase.com.br"], 
     hmr: {
       overlay: false,
     },
